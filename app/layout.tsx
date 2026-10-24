@@ -6,6 +6,7 @@ import { ConsultationModal } from "@/components/consultation-modal";
 import { WhatsAppFloatingButton } from "@/components/whatsapp-floating-button";
 import { JsonLd } from "@/components/json-ld";
 import { ClarityAnalytics } from "@/components/analytics/clarity";
+import { GoogleTag } from "@/components/analytics/google-tag";
 import { VisitorTracker } from "@/components/analytics/visitor-tracker";
 
 const poppins = Poppins({
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`dark ${poppins.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-[#080908] text-white">
+        <GoogleTag />
         <JsonLd />
         <ClarityAnalytics />
         <VisitorTracker />
