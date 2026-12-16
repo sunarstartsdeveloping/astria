@@ -1,0 +1,51 @@
+name: Build and Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "pages-deploy"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Deploy out/ to gh-pages
+        run: |
+          touch out/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add --force gh-pages-deploy origin/gh-pages
+          cd gh-pages-deploy
+          git rm -rf .
+          cp -R ../out/. .
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy ${{ github.sha }}"
+            git push origin HEAD:gh-pages
+          else
+            echo "No changes to deploy."
+          fi

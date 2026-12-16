@@ -17,6 +17,7 @@ const MeshGradient = dynamic(
 
 interface ShaderHeaderProps {
   badgeText?: string;
+  srTitle?: string;
   word1?: string;
   word2?: string;
   word3?: string;
@@ -28,7 +29,8 @@ interface ShaderHeaderProps {
 }
 
 export function ShaderHeader({
-  badgeText = "Diverting World Digitally",
+  badgeText = "Narnaul, Haryana • Diverting World Digitally",
+  srTitle = "Astria & Co. — Best Digital Marketing & Web Development Agency in Narnaul, Haryana",
   word1 = "Transformative",
   word2 = "Digital",
   word3 = "Experiences",
@@ -155,7 +157,7 @@ export function ShaderHeader({
         <div className="relative z-10 max-w-3xl my-auto py-4 sm:py-8">
           {/* Signature 3-Tier Typography */}
           <h1 className="flex flex-col tracking-tight text-white mb-4 sm:mb-5 select-none">
-            <span className="sr-only">Astria &amp; Co. — Web Development, Meta Ads &amp; Digital Marketing Agency</span>
+            <span className="sr-only">{srTitle}</span>
             {/* Tier 1: Soft Luminous Tint */}
             <span aria-hidden="true" className="text-[32px] xs:text-[42px] sm:text-6xl lg:text-[72px] font-normal tracking-[-0.015em] text-[#A7F3D0] drop-shadow-[0_0_35px_rgba(74,222,128,0.4)] leading-[1.08] sm:leading-[1.05]">
               {word1}

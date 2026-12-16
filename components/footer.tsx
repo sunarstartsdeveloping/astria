@@ -69,6 +69,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/digital-marketing-agency-narnaul" className="hover:text-white transition-colors">
+                  Narnaul Agency
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
@@ -155,7 +160,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="text-brand flex-shrink-0 mt-0.5" />
-                <span className="leading-snug">Narnaul, Haryana (Works remotely worldwide)</span>
+                <span className="leading-snug">Narnaul, Haryana 123001, India (Works remotely worldwide)</span>
               </li>
             </ul>
           </div>

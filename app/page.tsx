@@ -6,17 +6,25 @@ import { WhyUs } from "@/components/sections/why-us";
 import { Process } from "@/components/sections/process";
 import { Portfolio } from "@/components/sections/portfolio";
 import { Testimonials } from "@/components/sections/testimonials";
+import { NarnaulAuthority } from "@/components/sections/narnaul-authority";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Astria & Co. — Web Dev & Digital Marketing Agency",
+    absolute: "Astria & Co. — Best Digital Marketing & Web Development Agency in Narnaul",
   },
   description:
-    "Astria & Co. is a digital agency in Narnaul & Delhi NCR offering custom web development, Meta ads, marketing automation, and design.",
+    "Looking for the best digital marketing agency in Narnaul? Astria & Co. delivers Local SEO, AEO/GEO AI search visibility, high-ROAS Meta ads, custom Next.js websites, and WhatsApp automation across Narnaul, Haryana & Delhi NCR.",
   alternates: {
     canonical: "https://www.astria.co.in",
+  },
+  openGraph: {
+    title: "Astria & Co. — Best Digital Marketing & Web Development Agency in Narnaul",
+    description:
+      "Top digital marketing agency in Narnaul, Haryana offering Local SEO, Meta ads, custom web development, sales funnels, and WhatsApp automation.",
+    url: "https://www.astria.co.in",
+    type: "website",
   },
 };
 
@@ -31,6 +39,7 @@ export default function HomePage() {
         <Process />
         <Portfolio />
         <Testimonials />
+        <NarnaulAuthority />
         <CtaBanner />
       </main>
       <Footer />
